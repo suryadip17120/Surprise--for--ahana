@@ -1,0 +1,199 @@
+<!DOCTYPE html><html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Happy Birthday Ahana 🎉</title>
+  <style>
+    body {
+      margin:0;
+      font-family:'Segoe UI',sans-serif;
+      background: linear-gradient(135deg,#ff758c,#ff7eb3);
+      color:#fff;
+      text-align:center;
+    }
+    .container {
+      padding:40px 20px;
+      animation: fadeIn 1s ease-in-out;
+    }@keyframes fadeIn {
+  from {opacity:0; transform: translateY(20px);} 
+  to {opacity:1; transform: translateY(0);} 
+}
+h1 {
+  font-size:2.5rem;
+  text-shadow:0 3px 10px rgba(0,0,0,0.3);
+}
+button {
+  margin:10px;
+  padding:12px 22px;
+  border:none;
+  border-radius:30px;
+  background:#fff;
+  color:#ff4e50;
+  font-size:1rem;
+  cursor:pointer;
+  box-shadow:0 4px 12px rgba(0,0,0,0.2);
+  transition: all 0.3s ease;
+}
+button:hover {
+  transform: scale(1.05);
+  background:#ff4e50;
+  color:#fff;
+}
+.hidden { display:none; }
+
+.emoji {
+  font-size:40px;
+  margin-top:10px;
+}
+
+.gift {
+  font-size:80px;
+  cursor:pointer;
+  animation: bounce 1s infinite;
+  transition: transform 0.5s ease;
+}
+
+.gift.open {
+  transform: scale(1.5) rotate(20deg);
+}
+
+@keyframes bounce {
+  0%,100%{transform:translateY(0);} 
+  50%{transform:translateY(-10px);} 
+}
+
+  </style>
+</head>
+<body>  <!-- PAGE 1 -->  <div class="container" id="page1">
+    <h1>🎂 Happy Birthday Ahana 🎉</h1>
+    <p>I have a surprise for you 💖</p>
+    <button onclick="nextPage(2)">Start ▶</button>
+  </div>  <!-- PAGE 2 -->  <div class="container" id="page1">
+    <h1>🎂 Happy Birthday Ahana 🎉</h1>
+    <p style="font-size:1.4rem; margin-top:10px;">I have a surprise for you 💖</p>
+    <p style="margin-top:20px; font-style:italic;">"Someone special made this just for you..." ✨</p>
+    <button onclick="nextPage(2)">Start ▶</button>
+  </div>  <!-- PAGE 2 -->  <div class="container hidden" id="page2">
+    <h1>Answer the questions 💌</h1>
+    <p>Answer the questions to get the surprise 😏</p><div id="quiz">
+  <p id="question"></p>
+  <div id="options"></div>
+  <div id="wrong" class="emoji"></div>
+</div>
+
+  </div>  <!-- PAGE 3 -->  <div class="container hidden" id="page3">
+    <h1>🎁 Your Gift</h1>
+    <p>Tap the gift to open 💖</p>
+    <div class="gift" onclick="openGift()">🎁</div>
+  </div>  <!-- FINAL MESSAGE -->  <div class="container hidden" id="message" style="background:rgba(255,255,255,0.1); border-radius:20px; padding:30px; box-shadow:0 8px 25px rgba(0,0,0,0.3); backdrop-filter:blur(10px);">
+    💖 Dear Ahana 💖<br><br><b>Happy Birthday, Ahana 🎂</b><br><br>
+
+  On your special day, I just want you to know something from my heart: you are not just important to me, you <i>are</i> my priority.<br><br>
+
+  I promise I will stay with you for a lifetime. In your best days, I'll be there to celebrate you. In your worst days, I'll be there to hold you. No matter what situation life throws at us, you will never face it alone. I will support you, stand by you, and choose you — every single time.<br><br>
+
+  You deserve all the happiness in the world, Ahana, and I'll spend my life making sure you get it. For making my life so beautiful and full of happiness 💫<br><br>
+
+  Once again Happy Birthday, my happiness ❤️<br><br>
+  — Suryadip 💖<br><br><span style="font-size:0.9rem; opacity:0.8;">Made with ❤️ just for you</span>
+
+  </div>  <script>
+    function nextPage(page) {
+      document.querySelectorAll('.container').forEach(el=>el.classList.add('hidden'));
+      document.getElementById('page'+page).classList.remove('hidden');
+    }
+
+    const quizData = [
+      {
+        question: "1. Tu meri kya lagti hai?",
+        options: ["No one","Friend","Happiness"],
+        correct: 2
+      },
+      {
+        question: "2. Tu meri life mein kab tak mere sath rahegi?",
+        options: ["Lifetime","1 hour","10 years"],
+        correct: 0
+      },
+      {
+        question: "3. Who I am?",
+        options: ["Option","Nothing","Priority"],
+        correct: 2
+      }
+    ];
+
+    let currentQ = 0;
+
+    function loadQuiz() {
+      const q = quizData[currentQ];
+      document.getElementById('question').innerText = q.question;
+      const optionsDiv = document.getElementById('options');
+      optionsDiv.innerHTML = '';
+      document.getElementById('wrong').innerText = '';
+
+      q.options.forEach((opt,index)=>{
+        let btn=document.createElement('button');
+        btn.innerText=opt;
+        btn.onclick=()=>checkAnswer(index);
+        optionsDiv.appendChild(btn);
+      });
+    }
+
+    function checkAnswer(index) {
+      if(index===quizData[currentQ].correct){
+        currentQ++;
+        if(currentQ<quizData.length){
+          loadQuiz();
+        } else {
+          nextPage(3);
+        }
+      } else {
+        document.getElementById('wrong').innerText = '😡 Try again!';
+      }
+    }
+
+    function openGift() {
+      let gift = document.querySelector('.gift');
+      gift.classList.add('open');
+      gift.innerText = '🎉';
+
+      setTimeout(() => {
+        nextPage('message');
+        
+      }, 800);
+    }
+
+    
+
+    
+
+    loadQuiz();
+      // Touch anywhere on message to show a soft glow effect
+    document.addEventListener('touchstart', function(e) {
+      let glow = document.createElement('div');
+      glow.style.position = 'fixed';
+      glow.style.left = e.touches[0].clientX + 'px';
+      glow.style.top = e.touches[0].clientY + 'px';
+      glow.style.width = '20px';
+      glow.style.height = '20px';
+      glow.style.borderRadius = '50%';
+      glow.style.background = 'rgba(255,255,255,0.6)';
+      glow.style.boxShadow = '0 0 20px 10px rgba(255,255,255,0.5)';
+      glow.style.transform = 'translate(-50%, -50%)';
+      glow.style.pointerEvents = 'none';
+      glow.style.animation = 'fadeOut 0.6s ease-out';
+      document.body.appendChild(glow);
+
+      setTimeout(() => glow.remove(), 600);
+    });
+
+    const style2 = document.createElement('style');
+    style2.innerHTML = `
+      @keyframes fadeOut {
+        from { opacity:1; transform: scale(1); }
+        to { opacity:0; transform: scale(2); }
+      }
+    `;
+    document.head.appendChild(style2);
+
+</script></body>
+</html>
